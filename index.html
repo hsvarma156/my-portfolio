@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari Satya Varma Sangani — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0F;
+      --bg-alt: #0D0D14;
+      --surface: #131319;
+      --surface-2: #1A1A22;
+      --border: #24242E;
+      --border-soft: #1C1C24;
+      --text: #F1EFEA;
+      --muted: #8C8B9A;
+      --muted-dim: #5C5B6A;
+      --gold: #C9A24B;
+      --gold-dim: rgba(201, 162, 75, 0.12);
+      --gold-glow: rgba(201, 162, 75, 0.35);
+      --violet: #8478F5;
+      --violet-dim: rgba(132, 120, 245, 0.14);
+      --violet-glow: rgba(132, 120, 245, 0.35);
+      --ease-spring: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* ---------- reveal-on-scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger>* {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+    }
+
+    .reveal-stagger.in>* {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger.in>*:nth-child(1) {
+      transition-delay: 0.02s;
+    }
+
+    .reveal-stagger.in>*:nth-child(2) {
+      transition-delay: 0.10s;
+    }
+
+    .reveal-stagger.in>*:nth-child(3) {
+      transition-delay: 0.18s;
+    }
+
+    .reveal-stagger.in>*:nth-child(4) {
+      transition-delay: 0.26s;
+    }
+
+    .reveal-stagger.in>*:nth-child(5) {
+      transition-delay: 0.34s;
+    }
+
+    .reveal-stagger.in>*:nth-child(6) {
+      transition-delay: 0.42s;
+    }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: rgba(10, 10, 15, 0);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, padding 0.35s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 3rem;
+    }
+
+    .nav-logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.1rem;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      color: var(--muted);
+      position: relative;
+      padding: 0.2rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease-spring);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+      will-change: transform;
+    }
+
+    .btn-solid {
+      background: var(--gold);
+      color: #0A0A0F;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn-solid:hover {
+      background: #DDB65E;
+      box-shadow: 0 8px 30px -8px var(--gold-glow);
+    }
+
+    .btn-outline {
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 0;
+      transition: transform 0.4s ease-out;
+    }
+
+    .glow-a {
+      width: 520px;
+      height: 520px;
+      background: var(--gold-glow);
+      top: -10%;
+      left: 8%;
+    }
+
+    .glow-b {
+      width: 460px;
+      height: 460px;
+      background: var(--violet-glow);
+      bottom: -15%;
+      right: 5%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      background: var(--gold-dim);
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero h1 .line span {
+      display: inline-block;
+      transform: translateY(110%);
+      animation: lineUp 0.9s var(--ease-spring) forwards;
+    }
+
+    .hero h1 .line:nth-child(1) span {
+      animation-delay: 0.1s;
+    }
+
+    .hero h1 .line:nth-child(2) span {
+      animation-delay: 0.22s;
+    }
+
+    .hero h1 .line:nth-child(3) span {
+      animation-delay: 0.34s;
+      color: var(--gold);
+    }
+
+    @keyframes lineUp {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-sub {
+      margin-top: 2.2rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 46ch;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-spring) forwards;
+      animation-delay: 0.55s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-actions {
+      margin-top: 2.4rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-spring) forwards;
+      animation-delay: 0.7s;
+    }
+
+    .hero-meta {
+      margin-top: 4rem;
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-spring) forwards;
+      animation-delay: 0.85s;
+    }
+
+    .hero-meta div {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted-dim);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.4rem;
+      left: 3rem;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted-dim);
+    }
+
+    .scroll-cue .line-anim {
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(var(--gold), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue .line-anim::after {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        top: -100%;
+      }
+
+      100% {
+        top: 100%;
+      }
+    }
+
+    /* ---------- Section shell ---------- */
+    section {
+      padding: 7rem 3rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-tight {
+      padding-top: 0;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .eyebrow .num {
+      color: var(--muted-dim);
+    }
+
+    h2.section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 2.2rem;
+      max-width: 20ch;
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      max-width: 58ch;
+      font-size: 1.02rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-side {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      background: linear-gradient(160deg, var(--surface), var(--bg-alt));
+    }
+
+    .about-side-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+    }
+
+    .about-side-row:last-child {
+      border-bottom: none;
+    }
+
+    .about-side-row span:first-child {
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .about-side-row span:last-child {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* ---------- Achievements ---------- */
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+
+    .achieve-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+      background: var(--surface);
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-spring), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .achieve-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--gold-dim), transparent 70%);
+      transition: opacity 0.4s ease;
+    }
+
+    .achieve-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-dim);
+      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+    }
+
+    .achieve-card:hover::before {
+      opacity: 1;
+    }
+
+    .achieve-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      margin-bottom: 1.1rem;
+      position: relative;
+    }
+
+    .achieve-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .achieve-label {
+      margin-top: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      position: relative;
+    }
+
+    /* ---------- Experience ---------- */
+    .timeline {
+      position: relative;
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 2.4rem 0 2.4rem 2.6rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .tl-item:first-child {
+      padding-top: 0;
+    }
+
+    .tl-item:last-child {
+      border-left: 1px solid transparent;
+      padding-bottom: 0;
+    }
+
+    .tl-marker {
+      position: absolute;
+      left: -6px;
+      top: 0.35rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+    }
+
+    .tl-item.current .tl-marker {
+      background: var(--gold);
+      box-shadow: 0 0 0 5px var(--gold-dim);
+    }
+
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-meta .range {
+      color: var(--gold);
+    }
+
+    .badge-live {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .tl-role {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .tl-org {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tl-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-width: 68ch;
+    }
+
+    .tl-list li {
+      color: var(--muted);
+      font-size: 0.94rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .tl-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--muted-dim);
+    }
+
+    /* ---------- Projects ---------- */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8rem;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.4rem;
+      background: linear-gradient(160deg, var(--surface), var(--bg-alt));
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold-dim);
+      box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.7);
+    }
+
+    .project-card:nth-child(even) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .project-card:nth-child(even) .project-visual {
+      order: 2;
+    }
+
+    .project-card:nth-child(even) .project-info {
+      order: 1;
+    }
+
+    .project-visual {
+      perspective: 1000px;
+    }
+
+    .mockup {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .mockup-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .mockup-dot.r {
+      background: #E4666E;
+    }
+
+    .mockup-dot.y {
+      background: #E8B84B;
+    }
+
+    .mockup-dot.g {
+      background: #5FBE84;
+    }
+
+    .mockup svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .status-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .status-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .project-title {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .project-card .tl-list {
+      max-width: none;
+    }
+
+    @media (max-width: 900px) {
+
+      .project-card,
+      .project-card:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card:nth-child(even) .project-visual {
+        order: 1;
+      }
+
+      .project-card:nth-child(even) .project-info {
+        order: 2;
+      }
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .skill-group {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      background: var(--surface);
+    }
+
+    .skill-group h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+      font-weight: 500;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Education ---------- */
+    .edu-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .edu-degree {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .edu-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+
+    /* ---------- Contact / Footer ---------- */
+    .contact-section {
+      text-align: center;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      max-width: 16ch;
+      margin: 0 auto 1.5rem;
+    }
+
+    .contact-section p {
+      color: var(--muted);
+      max-width: 44ch;
+      margin: 0 auto 2.4rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    footer .foot-note {
+      font-size: 0.82rem;
+      color: var(--muted-dim);
+    }
+
+    footer .foot-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    footer .foot-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    footer .foot-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .nav {
+        padding: 1.2rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achieve-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 2rem 1.5rem;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">HSVS<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#achievements">Highlights</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-solid" href="hari-sangani-resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v13m0 0l-4-4m4 4l4-4" />
+          <path d="M4 19h16" />
+        </svg>
+        Resume
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="heroSection">
+    <div class="hero-glow glow-a" id="glowA"></div>
+    <div class="hero-glow glow-b" id="glowB"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span class="dot"></span>Open to Full Stack • MERN • React.js • Backend Roles</div>
+      <h1>
+        <span class="line"><span>Full Stack Developer</span></span>
+        <span class="line"><span>MERN • React.js • Node.js</span></span>
+        <span class="line"><span>Building scalable web applications.</span></span>
+      </h1>
+      <p class="hero-sub">I'm Hari Satya Varma Sangani, a Full Stack Developer with 3+ years of experience building
+        scalable web and mobile
+        applications using the MERN stack and React Native. I specialize in React.js, Node.js, Express.js, MongoDB, REST
+        APIs,
+        and modern UI development.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#projects">
+          View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <a class="btn btn-outline" href="#contact">Let's talk</a>
+        <a class="btn btn-outline" href="hari-sangani-resume.pdf" download>Download resume</a>
+      </div>
+
+      <div class="hero-meta">
+        <div><strong>3+</strong>Years experience</div>
+        <div><strong>3</strong>Platforms shipped</div>
+        <div><strong>MERN</strong>Core stack</div>
+        <div><strong>RN</strong>Mobile expansion</div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="line-anim"></div>SCROLL
+    </div>
+  </header>
+
+  <main>
+
+    <!-- About -->
+    <section id="about">
+      <div class="eyebrow"><span class="num">01</span>About</div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p><strong>Results-driven full stack developer</strong> with hands-on experience building and deploying
+            scalable web and mobile applications across the MERN stack — MongoDB, Express.js, React.js, and Node.js.</p>
+          <p>Strong foundation in <strong>RESTful API design</strong>, <strong>JWT authentication</strong>, and
+            <strong>role-based access control</strong>, paired with responsive UI/UX development. Currently expanding
+            into native application development with React Native.
+          </p>
+          <p>Track record of delivering <strong>production-grade B2B and e-commerce platforms</strong>, optimizing
+            backend performance, and integrating third-party payment gateways — with a focus on clean, maintainable,
+            performance-driven code.</p>
+        </div>
+        <div class="about-side">
+          <div class="about-side-row"><span>ROLE</span><span>Full Stack &amp; App Developer</span></div>
+          <div class="about-side-row"><span>LOCATION</span><span>Kakinada, Andhra Pradesh, IN</span></div>
+          <div class="about-side-row"><span>CURRENTLY</span><span>Spondias India Pvt. Ltd.</span></div>
+          <div class="about-side-row"><span>STACK</span><span>MERN + React Native</span></div>
+          <div class="about-side-row"><span>EMAIL</span><span>hsvarma156@gmail.com</span></div>
+          <div class="about-side-row"><span>PHONE</span><span>+91 81424 64666</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="section-tight">
+      <div class="eyebrow"><span class="num">02</span>Highlights</div>
+      <h2 class="section-title reveal">What three years on the job looks like</h2>
+      <div class="achieve-grid reveal-stagger">
+        <div class="achieve-card" data-tilt>
+          <svg class="achieve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-5 3 3 5-7" />
+          </svg>
+          <div class="achieve-num"><span class="counter" data-target="3" data-suffix="+">0</span></div>
+          <div class="achieve-label">Years building production software</div>
+        </div>
+        <div class="achieve-card" data-tilt>
+          <svg class="achieve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="4" width="18" height="14" rx="2" />
+            <path d="M3 9h18" />
+          </svg>
+          <div class="achieve-num"><span class="counter" data-target="3" data-suffix="">0</span></div>
+          <div class="achieve-label">Full-stack platforms shipped to production</div>
+        </div>
+        <div class="achieve-card" data-tilt>
+          <svg class="achieve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" />
+          </svg>
+          <div class="achieve-num"><span class="counter" data-target="100" data-suffix="%">0</span></div>
+          <div class="achieve-label">APIs secured with JWT &amp; role-based access</div>
+        </div>
+        <div class="achieve-card" data-tilt>
+          <svg class="achieve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 19h16M7 15V9M12 15V5M17 15v-3" />
+          </svg>
+          <div class="achieve-num"><span class="counter" data-target="2" data-suffix="">0</span></div>
+          <div class="achieve-label">Platforms extended with real-time dashboards</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="eyebrow"><span class="num">03</span>Experience</div>
+      <h2 class="section-title reveal">Where I've worked</h2>
+
+      <div class="timeline">
+
+        <div class="tl-item current reveal">
+          <div class="tl-marker"></div>
+          <div class="tl-meta"><span class="range">May 2026 — Present</span><span>·</span><span>Kakinada, Andhra
+              Pradesh, India</span><span class="badge-live">CURRENT</span></div>
+          <div class="tl-role">Application Developer</div>
+          <div class="tl-org">Spondias India Private Limited</div>
+          <ul class="tl-list">
+            <li>Developing cross-platform Android and iOS apps using React Native (Expo), focused on performance,
+              reusability, and clean component architecture.</li>
+            <li>Building responsive mobile UIs and integrating REST APIs via Axios and React Navigation for seamless
+              screen flow.</li>
+            <li>Managing app state with Redux Toolkit and Context API, handling local persistence with AsyncStorage for
+              offline-first functionality.</li>
+            <li>Collaborating with backend and design teams to define API contracts and ensure consistent cross-platform
+              behavior.</li>
+            <li>Participating in Agile/Scrum sprints, code reviews, and retrospectives to maintain code quality and
+              delivery timelines.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-marker"></div>
+          <div class="tl-meta"><span class="range">Feb 2023 — Apr 2026</span><span>·</span><span>Kakinada, Andhra
+              Pradesh, India</span></div>
+          <div class="tl-role">Senior Full Stack Developer</div>
+          <div class="tl-org">Makers Mind Soft Solutions Pvt. Ltd.</div>
+          <ul class="tl-list">
+            <li>Designed, developed, and deployed scalable B2B and eCommerce applications using the MERN stack.</li>
+            <li>Architected secure REST APIs with JWT-based authentication and role-based access control.</li>
+            <li>Integrated payment gateway systems ensuring secure and reliable transactions.</li>
+            <li>Optimized MongoDB queries and indexing strategies, reducing API response time.</li>
+            <li>Built dynamic admin dashboards with real-time analytics for order management and inventory tracking.
+            </li>
+            <li>Implemented structured error handling and logging mechanisms to improve backend stability and debugging
+              efficiency.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-marker"></div>
+          <div class="tl-meta"><span class="range">Oct 2021 — May 2022</span><span>·</span><span>Remote</span></div>
+          <div class="tl-role">Full Stack Developer Trainee</div>
+          <div class="tl-org">NxtWave (CCBP 4.0 Intensive)</div>
+          <ul class="tl-list">
+            <li>Completed intensive full-stack development training focused on the MERN stack, RESTful APIs, and modern
+              JavaScript (ES6+).</li>
+            <li>Built real-world, production-ready projects applying React.js, Node.js, Express.js, and MongoDB with
+              Git/GitHub version control.</li>
+            <li>Strengthened responsive web design, component-based architecture, state management, and Agile
+              development practices.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="eyebrow"><span class="num">04</span>Projects</div>
+      <h2 class="section-title reveal">Selected work</h2>
+
+      <div class="project-list">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div class="project-visual">
+            <div class="mockup" data-tilt>
+              <div class="mockup-bar"><span class="mockup-dot r"></span><span class="mockup-dot y"></span><span
+                  class="mockup-dot g"></span></div>
+              <svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg">
+                <rect width="480" height="340" fill="#0D0D14" />
+                <rect x="0" y="0" width="480" height="46" fill="#131319" />
+                <rect x="20" y="16" width="90" height="14" rx="3" fill="#C9A24B" />
+                <rect x="360" y="14" width="100" height="18" rx="9" fill="#1A1A22" />
+                <rect x="20" y="72" width="130" height="130" rx="10" fill="#1A1A22" />
+                <rect x="34" y="86" width="102" height="70" rx="6" fill="#24242E" />
+                <rect x="34" y="164" width="80" height="9" rx="2" fill="#8C8B9A" />
+                <rect x="34" y="180" width="50" height="9" rx="2" fill="#C9A24B" />
+                <rect x="164" y="72" width="130" height="130" rx="10" fill="#1A1A22" />
+                <rect x="178" y="86" width="102" height="70" rx="6" fill="#24242E" />
+                <rect x="178" y="164" width="80" height="9" rx="2" fill="#8C8B9A" />
+                <rect x="178" y="180" width="50" height="9" rx="2" fill="#C9A24B" />
+                <rect x="308" y="72" width="152" height="228" rx="12" fill="#1A1A22" stroke="#C9A24B"
+                  stroke-width="1.5" />
+                <rect x="324" y="90" width="120" height="10" rx="2" fill="#F1EFEA" />
+                <rect x="324" y="110" width="90" height="8" rx="2" fill="#5C5B6A" />
+                <line x1="324" y1="132" x2="444" y2="132" stroke="#24242E" />
+                <rect x="324" y="146" width="60" height="8" rx="2" fill="#8C8B9A" />
+                <rect x="404" y="146" width="40" height="8" rx="2" fill="#F1EFEA" />
+                <rect x="324" y="164" width="60" height="8" rx="2" fill="#8C8B9A" />
+                <rect x="404" y="164" width="40" height="8" rx="2" fill="#F1EFEA" />
+                <rect x="324" y="192" width="120" height="34" rx="8" fill="#C9A24B" />
+                <rect x="20" y="220" width="130" height="80" rx="10" fill="#1A1A22" />
+                <rect x="34" y="234" width="102" height="40" rx="6" fill="#24242E" />
+                <rect x="164" y="220" width="130" height="80" rx="10" fill="#1A1A22" />
+                <rect x="178" y="234" width="102" height="40" rx="6" fill="#24242E" />
+              </svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="status-tag"><span class="dot"></span>DEPLOYED</span>
+            <div class="project-title">Interior E-Commerce Platform</div>
+            <div class="tag-row">
+              <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span
+                class="tag">MongoDB</span><span class="tag">REST API</span>
+            </div>
+            <ul class="tl-list">
+              <li>Full-stack platform enabling customers to explore, customize, and purchase interior design packages
+                with a seamless checkout workflow.</li>
+              <li>Drag-and-drop quotation builder with real-time price calculation based on user-selected elements and
+                service packages.</li>
+              <li>Project tracking dashboard letting customers monitor interior work progress from initiation to final
+                delivery.</li>
+              <li>Scalable RESTful APIs and optimized MongoDB data models for products, quotations, users, and project
+                workflows.</li>
+              <li>Vendor and service management modules with authentication, RBAC, and dynamic pricing logic for
+                packages and add-ons.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div class="project-visual">
+            <div class="mockup" data-tilt>
+              <div class="mockup-bar"><span class="mockup-dot r"></span><span class="mockup-dot y"></span><span
+                  class="mockup-dot g"></span></div>
+              <svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg">
+                <rect width="480" height="340" fill="#0D0D14" />
+                <rect x="0" y="0" width="120" height="340" fill="#131319" />
+                <rect x="24" y="28" width="70" height="12" rx="2" fill="#8478F5" />
+                <rect x="24" y="70" width="72" height="8" rx="2" fill="#24242E" />
+                <rect x="24" y="94" width="60" height="8" rx="2" fill="#24242E" />
+                <rect x="24" y="118" width="66" height="8" rx="2" fill="#24242E" />
+                <rect x="24" y="142" width="50" height="8" rx="2" fill="#24242E" />
+                <rect x="140" y="28" width="150" height="90" rx="10" fill="#1A1A22" />
+                <polyline points="150,95 175,70 195,85 215,55 235,75 255,50 280,60" fill="none" stroke="#8478F5"
+                  stroke-width="3" />
+                <rect x="310" y="28" width="150" height="90" rx="10" fill="#1A1A22" />
+                <circle cx="385" cy="73" r="34" fill="none" stroke="#24242E" stroke-width="10" />
+                <circle cx="385" cy="73" r="34" fill="none" stroke="#C9A24B" stroke-width="10"
+                  stroke-dasharray="160 214" stroke-linecap="round" transform="rotate(-90 385 73)" />
+                <rect x="140" y="134" width="320" height="150" rx="10" fill="#1A1A22" />
+                <rect x="160" y="152" width="90" height="8" rx="2" fill="#F1EFEA" />
+                <rect x="160" y="178" width="60" height="60" fill="#24242E" rx="4" />
+                <rect x="160" y="178" width="60" height="30" fill="#8478F5" rx="4" />
+                <rect x="232" y="200" width="60" height="38" fill="#24242E" rx="4" />
+                <rect x="232" y="200" width="60" height="18" fill="#8478F5" rx="4" />
+                <rect x="304" y="160" width="60" height="78" fill="#24242E" rx="4" />
+                <rect x="304" y="160" width="60" height="46" fill="#C9A24B" rx="4" />
+                <rect x="376" y="188" width="60" height="50" fill="#24242E" rx="4" />
+                <rect x="376" y="188" width="60" height="26" fill="#8478F5" rx="4" />
+              </svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="status-tag"><span class="dot"></span>DEPLOYED</span>
+            <div class="project-title">Chit Fund Management System</div>
+            <div class="tag-row">
+              <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
+                class="tag">React Native</span>
+            </div>
+            <ul class="tl-list">
+              <li>Full-stack management dashboard and cross-platform mobile app digitizing the complete chit fund
+                lifecycle.</li>
+              <li>Automated EMI and penalty calculation logic based on chit amount, payment schedules, and member
+                status.</li>
+              <li>Real-time data synchronization between the web dashboard and mobile app for member payment tracking
+                and history.</li>
+              <li>Auction/bidding system allowing chit members to participate in digital auctions within the app.</li>
+              <li>Optimized backend APIs and MongoDB aggregation pipelines for fast retrieval and smooth performance at
+                scale.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div class="project-visual">
+            <div class="mockup" data-tilt style="max-width:260px; margin:0 auto;">
+              <div class="mockup-bar"><span class="mockup-dot r"></span><span class="mockup-dot y"></span><span
+                  class="mockup-dot g"></span></div>
+              <svg viewBox="0 0 260 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="260" height="400" fill="#0D0D14" />
+                <rect x="0" y="0" width="260" height="70" fill="#1A1A22" />
+                <rect x="20" y="26" width="90" height="14" rx="3" fill="#F1EFEA" />
+                <circle cx="230" cy="33" r="12" fill="#24242E" />
+                <rect x="20" y="86" width="220" height="80" rx="10" fill="#1A1A22" />
+                <rect x="34" y="100" width="120" height="10" rx="2" fill="#C9A24B" />
+                <rect x="34" y="120" width="150" height="8" rx="2" fill="#5C5B6A" />
+                <rect x="34" y="140" width="70" height="18" rx="9" fill="#8478F5" />
+                <rect x="20" y="180" width="104" height="104" rx="10" fill="#1A1A22" />
+                <rect x="32" y="192" width="80" height="56" rx="6" fill="#24242E" />
+                <rect x="32" y="256" width="60" height="8" rx="2" fill="#8C8B9A" />
+                <rect x="136" y="180" width="104" height="104" rx="10" fill="#1A1A22" />
+                <rect x="148" y="192" width="80" height="56" rx="6" fill="#24242E" />
+                <rect x="148" y="256" width="60" height="8" rx="2" fill="#8C8B9A" />
+                <rect x="0" y="330" width="260" height="70" fill="#1A1A22" />
+                <rect x="20" y="350" width="140" height="12" rx="3" fill="#F1EFEA" />
+                <rect x="180" y="346" width="60" height="22" rx="11" fill="#C9A24B" />
+              </svg>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="status-tag"><span class="dot"></span>DEPLOYED</span>
+            <div class="project-title">Food Ordering Mobile Application</div>
+            <div class="tag-row">
+              <span class="tag">React Native</span><span class="tag">Node.js</span><span
+                class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">REST API</span>
+            </div>
+            <ul class="tl-list">
+              <li>Cross-platform Android and iOS ordering app delivering a smooth, responsive experience comparable to
+                modern restaurant apps.</li>
+              <li>Menu browsing, food customization, cart management, secure authentication, and integrated payment for
+                checkout workflows.</li>
+              <li>RESTful APIs with real-time order tracking, enabling customers to monitor status and receive live
+                updates in-app.</li>
+              <li>Scalable backend modules and admin features for menu handling, order processing, and customer
+                management.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="eyebrow"><span class="num">05</span>Skills</div>
+      <h2 class="section-title reveal">Stack manifest</h2>
+
+      <div class="skills-grid reveal-stagger">
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <div class="chip-row">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Tailwind CSS</span><span
+              class="chip">Material UI</span><span class="chip">Bootstrap</span><span class="chip">React.js</span><span
+              class="chip">React Native</span><span class="chip">Redux</span><span class="chip">Responsive Web
+              Design</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <div class="chip-row">
+            <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">NestJS</span><span
+              class="chip">RESTful API Development</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Database</h3>
+          <div class="chip-row">
+            <span class="chip">MongoDB</span><span class="chip">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chip-row">
+            <span class="chip">JavaScript (ES6+)</span><span class="chip">Python (Basics)</span><span
+              class="chip">SQL</span><span class="chip">PHP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Integrations</h3>
+          <div class="chip-row">
+            <span class="chip">Payment Gateways</span><span class="chip">Google OAuth</span><span class="chip">OTP
+              Authentication</span><span class="chip">Third-Party REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; DevOps</h3>
+          <div class="chip-row">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Postman</span><span
+              class="chip">VS Code</span><span class="chip">Android Studio</span><span class="chip">API Dog</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="eyebrow"><span class="num">06</span>Education</div>
+      <h2 class="section-title reveal">Academic background</h2>
+
+      <div class="edu-card reveal">
+        <div>
+          <div class="edu-degree">Bachelor of Technology (B.Tech) — Computer Science Engineering</div>
+          <div class="edu-school">Pacific Institute of Engineering and Management, New Delhi, Delhi, India</div>
+        </div>
+        <div class="edu-meta">2014 — 2018</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="eyebrow" style="justify-content:center;"><span class="num">07</span>Contact</div>
+      <h2 class="reveal">Let's build something that ships.</h2>
+      <p class="reveal">Open to full-time roles. The fastest way to reach me is email — I usually reply
+        within a day.</p>
+      <div class="contact-actions reveal">
+        <a class="btn btn-solid" href="mailto:hsvarma156@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18v12H3z" />
+            <path d="M3 6l9 7 9-7" />
+          </svg>
+          hsvarma156@gmail.com
+        </a>
+        <a class="btn btn-outline" href="tel:+918142464666">+91 8142464666</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/hari-satya-varma-sangani" target="_blank"
+          rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="hari-sangani-resume.pdf" download>Download resume</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-note">Kakinada, Andhra Pradesh, India — © 2026 Hari Satya Varma Sangani</div>
+    <div class="foot-links">
+      <a href="mailto:hsvarma156@gmail.com">Email</a>
+      <a href="tel:+918142464666">Phone</a>
+      <a href="https://linkedin.com/in/hari-satya-varma-sangani" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Nav scroll state ----------
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ---------- Hero glow parallax ----------
+    const hero = document.getElementById('heroSection');
+    const glowA = document.getElementById('glowA');
+    const glowB = document.getElementById('glowB');
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      glowA.style.transform = `translate(${x * 40}px, ${y * 40}px)`;
+      glowB.style.transform = `translate(${x * -50}px, ${y * -50}px)`;
+    });
+
+    // ---------- Reveal on scroll ----------
+    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => io.observe(el));
+
+    // ---------- Count-up numbers ----------
+    const counters = document.querySelectorAll('.counter');
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1200;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          cio.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => cio.observe(el));
+
+    // ---------- Tilt effect ----------
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) scale(1.02)`;
+        card.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+        card.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+      });
+    });
+
+    // ---------- Achievement card cursor glow ----------
+    document.querySelectorAll('.achieve-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // ---------- Magnetic buttons ----------
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        btn.style.transform = `translate(${x * 6}px, ${y * 6}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+    });
+  </script>
+
+</body>
+
+</html>
